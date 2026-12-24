@@ -18,7 +18,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="#">Pocket<span>Wise</span> UK</a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#about">About</a><a href="#privacy">Privacy</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Make your money go further</div><h1>Small money decisions.<br>Clearer answers.</h1><p>Free, straightforward tools to help you plan your spending, build savings and make everyday money decisions with more confidence.</p><span class="pill">Free UK money calculators · No sign-up</span></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">Make your money go further</div><h1>Small money decisions.<br>Clearer answers.</h1><p>Free UK money calculators for take-home pay, budgeting, savings, car finance, mortgages and everyday costs.</p><span class="pill">Free UK money calculators · No sign-up</span></div></section>
 <main class="wrap" id="calculators">
   <div class="intro"><div><h2>Choose a calculator</h2><p>Enter your numbers and get an instant estimate.</p></div></div>
   <div class="adslot" aria-label="Advertisement placement">Advertisement space</div>
@@ -53,13 +53,49 @@
         <div class="field"><label for="litre">Fuel price (£ per litre)</label><input id="litre" type="number" min="0" step="0.001" placeholder="1.45"></div>
       </div><button onclick="fuel()">Estimate fuel cost</button><div class="result" id="fuelResult" aria-live="polite">Your estimated trip cost will appear here.</div>
     </section>
+
+    <section class="card"><h3>UK salary after tax</h3><p class="sub">Estimate annual and monthly take-home pay for the 2026/27 tax year.</p>
+      <div class="fields"><div class="field"><label for="salary">Gross annual salary (£)</label><input id="salary" type="number" min="0" step="100" placeholder="30000"></div>
+      <div class="field"><label for="region">Where do you pay tax?</label><select id="region"><option value="scotland">Scotland</option><option value="rUK">England, Wales or Northern Ireland</option></select></div></div>
+      <button onclick="salaryTax()">Estimate take-home pay</button><div class="result" id="salaryResult" aria-live="polite">Your estimated take-home pay will appear here.</div>
+    </section>
+    <section class="card"><h3>Overtime pay calculator</h3><p class="sub">Estimate extra pay from overtime shifts.</p>
+      <div class="fields"><div class="field"><label for="otRate">Hourly rate (£)</label><input id="otRate" type="number" min="0" step="0.01" placeholder="14"></div>
+      <div class="field"><label for="otHours">Overtime hours</label><input id="otHours" type="number" min="0" step="0.25" placeholder="8"></div>
+      <div class="field"><label for="otMultiplier">Overtime rate multiplier</label><select id="otMultiplier"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option></select></div></div>
+      <button onclick="overtime()">Calculate overtime pay</button><div class="result" id="overtimeResult" aria-live="polite">Your overtime estimate will appear here.</div>
+    </section>
+    <section class="card"><h3>Car finance repayment calculator</h3><p class="sub">Estimate monthly repayments on a simple fixed-rate loan.</p>
+      <div class="fields"><div class="field"><label for="carPrice">Car price (£)</label><input id="carPrice" type="number" min="0" step="100" placeholder="12000"></div>
+      <div class="field"><label for="carDeposit">Deposit (£)</label><input id="carDeposit" type="number" min="0" step="100" placeholder="2000"></div>
+      <div class="field"><label for="carApr">APR (%)</label><input id="carApr" type="number" min="0" step="0.1" placeholder="9.9"></div>
+      <div class="field"><label for="carMonths">Term (months)</label><input id="carMonths" type="number" min="1" step="1" placeholder="48"></div></div>
+      <button onclick="carFinance()">Calculate car repayments</button><div class="result" id="carResult" aria-live="polite">Your estimated monthly payment will appear here.</div>
+    </section>
+    <section class="card"><h3>Mortgage repayment calculator</h3><p class="sub">Estimate a monthly capital-and-interest mortgage payment.</p>
+      <div class="fields"><div class="field"><label for="mortgage">Mortgage amount (£)</label><input id="mortgage" type="number" min="0" step="1000" placeholder="180000"></div>
+      <div class="field"><label for="mortgageRate">Interest rate (%)</label><input id="mortgageRate" type="number" min="0" step="0.1" placeholder="4.5"></div>
+      <div class="field"><label for="mortgageYears">Mortgage term (years)</label><input id="mortgageYears" type="number" min="1" step="1" placeholder="25"></div></div>
+      <button onclick="mortgageCalc()">Calculate mortgage payment</button><div class="result" id="mortgageResult" aria-live="polite">Your estimated monthly payment will appear here.</div>
+    </section>
+    <section class="card"><h3>Hourly wage calculator</h3><p class="sub">Convert an annual salary into an estimated hourly rate.</p>
+      <div class="fields"><div class="field"><label for="hourSalary">Annual salary (£)</label><input id="hourSalary" type="number" min="0" step="100" placeholder="28000"></div>
+      <div class="field"><label for="hourWeek">Hours worked per week</label><input id="hourWeek" type="number" min="0.1" step="0.5" placeholder="37.5"></div>
+      <div class="field"><label for="hourWeeks">Paid weeks per year</label><input id="hourWeeks" type="number" min="1" max="52" step="1" value="52"></div></div>
+      <button onclick="hourlyWage()">Calculate hourly wage</button><div class="result" id="hourResult" aria-live="polite">Your estimated hourly wage will appear here.</div>
+    </section>
+    <section class="card"><h3>Holiday entitlement calculator</h3><p class="sub">Estimate statutory paid annual leave for a regular working week.</p>
+      <div class="fields"><div class="field"><label for="workDays">Days worked per week</label><input id="workDays" type="number" min="1" max="7" step="0.5" placeholder="5"></div></div>
+      <button onclick="holiday()">Calculate holiday entitlement</button><div class="result" id="holidayResult" aria-live="polite">Your estimated statutory leave will appear here.</div>
+    </section>
+
   </div>
   <div class="adslot" aria-label="Advertisement placement">Advertisement space</div>
   <section class="how" id="about"><h2>Money tools without the jargon</h2><div class="howgrid">
     <div><strong>1. Enter your figures</strong><p>Use your own numbers. The calculators run in your browser and do not need an account.</p></div>
     <div><strong>2. Get a quick estimate</strong><p>Results are designed to be easy to understand, so you can use them as a starting point for planning.</p></div>
     <div><strong>3. Make your next move</strong><p>Use the result to review your budget, adjust a savings target or compare everyday costs.</p></div>
-  </div><p class="disclaimer">PocketWise UK provides general information and estimates, not personalised financial advice. Check important figures independently before making financial decisions. Fuel estimates vary with driving style, traffic, vehicle condition and fuel price.</p></section>
+  </div><p class="disclaimer">PocketWise UK provides general information and estimates, not personalised financial advice. Check important figures independently before making financial decisions. Fuel estimates vary with driving style, traffic, vehicle condition and fuel price. The salary estimate uses standard 2026/27 income tax bands and employee National Insurance assumptions; it excludes pension contributions, student loans, benefits and tax-code adjustments. <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener">Check official HMRC income tax rates</a>.</p></section>
   <section class="how" id="privacy"><h2>Privacy</h2><p>These calculators work locally in your browser. The figures you enter are not sent to PocketWise UK by this static page. If analytics or advertising services are added later, this notice must be updated to explain what data those providers collect and how consent is managed.</p><p class="disclaimer">This is a starter privacy notice, not a substitute for a complete privacy and cookie policy. Before monetising the site, add a compliant consent-management platform, a full privacy/cookie policy and contact details appropriate to the site operator.</p></section>
 </main>
 <footer class="footer"><div class="wrap foot"><div><a class="brand" href="#">Pocket<span>Wise</span> UK</a><br><small>Clearer answers for everyday money.</small></div><div><a href="#calculators">Calculators</a><a href="#about">About</a><a href="#privacy">Privacy</a><br><small>© <span id="year"></span> PocketWise UK</small></div></div></footer>
@@ -70,6 +106,16 @@ function budget(){let inc=val('income'),spent=['housing','bills','food','travel'
 function savings(){let goal=val('goal'),saved=val('saved'),m=val('months'),remaining=Math.max(0,goal-saved);document.getElementById('savingsResult').innerHTML=m?`Save ${gbp(remaining/m)} per month to reach your target.<small>${gbp(remaining)} remaining over ${m} months. ${saved>=goal?'You have already reached your target!':''}</small>`:'Enter the number of months to continue.'}
 function discount(){let p=val('price'),d=Math.min(100,val('discount')),saving=p*d/100;document.getElementById('discountResult').innerHTML=`Sale price: ${gbp(p-saving)}<small>You save ${gbp(saving)} (${d}% off).</small>`}
 function fuel(){let miles=val('distance'),mpg=Number(document.getElementById('mpg').value),litre=val('litre');if(mpg<=0){document.getElementById('fuelResult').textContent='Enter a fuel economy greater than zero.';return}let litres=miles/mpg*4.54609,cost=litres*litre;document.getElementById('fuelResult').innerHTML=`Estimated fuel cost: ${gbp(cost)}<small>Approx. ${litres.toFixed(1)} litres for ${miles.toFixed(1)} miles.</small>`}
+
+function taxBands(taxable,bands){let total=0,prev=0;for(const [limit,rate] of bands){const part=Math.max(0,Math.min(taxable,limit)-prev);total+=part*rate;prev=limit;if(taxable<=limit)return total;}return total;}
+function salaryTax(){const gross=val('salary'),scot=document.getElementById('region').value==='scotland';const allowance=Math.max(0,12570-Math.max(0,gross-100000)/2);const taxable=Math.max(0,gross-allowance);const bands=scot?[[3967,.19],[16956,.20],[31092,.21],[62430,.42],[112570,.45],[Infinity,.48]]:[[37700,.20],[125140,.40],[Infinity,.45]];const tax=taxBands(taxable,bands);const ni=Math.max(0,Math.min(gross,50270)-12570)*.08+Math.max(0,gross-50270)*.02;const net=gross-tax-ni;document.getElementById('salaryResult').innerHTML=`Estimated take-home: ${gbp(net/12)} per month<small>${gbp(net)} per year · Income tax ${gbp(tax)} · employee NI ${gbp(ni)}. Excludes pension, student loan and other deductions.</small>`;}
+function overtime(){const rate=val('otRate'),hours=val('otHours'),mult=Number(document.getElementById('otMultiplier').value),total=rate*hours*mult;document.getElementById('overtimeResult').innerHTML=`${gbp(total)} gross for this overtime period<small>Calculated at ${mult}× your normal hourly rate.</small>`;}
+function repayment(principal,apr,months){const r=apr/1200;return months<=0?0:r===0?principal/months:principal*r/(1-Math.pow(1+r,-months));}
+function carFinance(){const price=val('carPrice'),deposit=val('carDeposit'),apr=val('carApr'),months=val('carMonths'),borrowed=price-deposit;if(borrowed<0||months<=0){document.getElementById('carResult').textContent='Check the deposit and repayment term.';return;}const monthly=repayment(borrowed,apr,months),total=monthly*months;document.getElementById('carResult').innerHTML=`Estimated payment: ${gbp(monthly)} per month<small>Borrowing ${gbp(borrowed)} · total repayments ${gbp(total)} · estimated interest ${gbp(total-borrowed)}. Excludes fees; actual lender quotes may differ.</small>`;}
+function mortgageCalc(){const amount=val('mortgage'),rate=val('mortgageRate'),years=val('mortgageYears'),months=years*12;if(months<=0){document.getElementById('mortgageResult').textContent='Enter a valid mortgage term.';return;}const monthly=repayment(amount,rate,months),total=monthly*months;document.getElementById('mortgageResult').innerHTML=`Estimated payment: ${gbp(monthly)} per month<small>Total paid ${gbp(total)} · estimated interest ${gbp(total-amount)}. Assumes the rate stays unchanged throughout.</small>`;}
+function hourlyWage(){const salary=val('hourSalary'),hours=Number(document.getElementById('hourWeek').value),weeks=Number(document.getElementById('hourWeeks').value);if(hours<=0||weeks<=0||weeks>52){document.getElementById('hourResult').textContent='Enter valid weekly hours and paid weeks.';return;}document.getElementById('hourResult').innerHTML=`Estimated hourly wage: ${gbp(salary/(hours*weeks))}<small>Based on ${hours} hours per week over ${weeks} paid weeks.</small>`;}
+function holiday(){const days=Number(document.getElementById('workDays').value);if(days<=0||days>7){document.getElementById('holidayResult').textContent='Enter between 1 and 7 working days per week.';return;}document.getElementById('holidayResult').innerHTML=`Estimated statutory entitlement: ${(days*5.6).toFixed(1)} days per year<small>Equivalent to 5.6 working weeks. Bank holidays may be included in this total; check your contract and working pattern.</small>`;}
+
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
