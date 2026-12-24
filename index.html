@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, simple UK money calculators to plan a budget, reach savings goals, compare discounts and estimate fuel costs.">
+  <meta name="theme-color" content="#10231f">
+  <title>PocketWise UK — Free Money Calculators</title>
+  <style>
+    :root{--ink:#172722;--muted:#61716b;--bg:#f4f7f3;--card:#fff;--green:#176b50;--mint:#dff2e8;--line:#e1e9e3;--gold:#f1c66d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}.top{background:#10231f;color:#fff;padding:15px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font-weight:850;font-size:1.25rem;letter-spacing:-.5px;text-decoration:none}.brand span{color:#8de0b4}.navlinks{display:flex;gap:18px;font-size:.92rem}.navlinks a{text-decoration:none;color:#dce9e2}
+    .hero{background:linear-gradient(120deg,#10231f,#1b4a3a);color:#fff;padding:62px 0 54px}.eyebrow{color:#9ce4bd;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;font-size:.76rem}.hero h1{font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.04;letter-spacing:-2px;max-width:720px;margin:12px 0}.hero p{color:#d5e4dc;max-width:620px;font-size:1.1rem}.pill{display:inline-block;background:#254f40;color:#dff8e9;padding:7px 12px;border-radius:30px;font-size:.82rem;margin-top:10px}
+    main{padding:36px 0 70px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}.intro h2{font-size:1.8rem;margin:0}.intro p{color:var(--muted);margin:5px 0 0}.adslot{border:1px dashed #b9c8bd;border-radius:12px;padding:15px;text-align:center;color:#87958d;background:#f8faf7;font-size:.8rem;margin:22px 0;min-height:68px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 6px 20px #173c2b08}.card h3{margin:0 0 5px;font-size:1.22rem}.sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:.82rem;color:#52635b;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #d4dfd7;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fff}.field input:focus,.field select:focus{outline:3px solid #b9e8ce;border-color:var(--green)}button{border:0;background:var(--green);color:white;padding:12px 17px;border-radius:10px;font-weight:750;font:inherit;cursor:pointer;margin-top:14px}button:hover{background:#10543e}.result{margin-top:14px;padding:13px 15px;border-radius:11px;background:var(--mint);color:#124a36;font-weight:750;min-height:48px}.result small{display:block;font-weight:500;color:#3c6856}.full{grid-column:1/-1}.how{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}.how h2{margin-top:0}.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.howgrid strong{display:block;margin-bottom:5px}.howgrid p{color:var(--muted);font-size:.92rem;margin:0}.disclaimer{font-size:.82rem;color:var(--muted);margin-top:22px}.footer{background:#10231f;color:#d9e7df;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer a{color:#d9e7df;margin-right:14px}.footer small{color:#a9beb2}
+    @media(max-width:700px){.navlinks{gap:10px;font-size:.8rem}.hero{padding:48px 0}.grid{grid-template-columns:1fr}.intro{display:block}.howgrid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="#">Pocket<span>Wise</span> UK</a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#about">About</a><a href="#privacy">Privacy</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Make your money go further</div><h1>Small money decisions.<br>Clearer answers.</h1><p>Free, straightforward tools to help you plan your spending, build savings and make everyday money decisions with more confidence.</p><span class="pill">Free UK money calculators · No sign-up</span></div></section>
+<main class="wrap" id="calculators">
+  <div class="intro"><div><h2>Choose a calculator</h2><p>Enter your numbers and get an instant estimate.</p></div></div>
+  <div class="adslot" aria-label="Advertisement placement">Advertisement space</div>
+  <div class="grid">
+    <section class="card"><h3>Monthly budget planner</h3><p class="sub">See what remains after your regular monthly costs.</p>
+      <div class="fields">
+        <div class="field"><label for="income">Monthly take-home income (£)</label><input id="income" type="number" min="0" step="0.01" placeholder="2200"></div>
+        <div class="field"><label for="housing">Rent / mortgage (£)</label><input id="housing" type="number" min="0" step="0.01" placeholder="750"></div>
+        <div class="field"><label for="bills">Bills and utilities (£)</label><input id="bills" type="number" min="0" step="0.01" placeholder="250"></div>
+        <div class="field"><label for="food">Food and essentials (£)</label><input id="food" type="number" min="0" step="0.01" placeholder="250"></div>
+        <div class="field"><label for="travel">Travel (£)</label><input id="travel" type="number" min="0" step="0.01" placeholder="120"></div>
+        <div class="field"><label for="other">Other spending (£)</label><input id="other" type="number" min="0" step="0.01" placeholder="200"></div>
+      </div><button onclick="budget()">Calculate my budget</button><div class="result" id="budgetResult" aria-live="polite">Your monthly balance will appear here.</div>
+    </section>
+    <section class="card"><h3>Savings goal calculator</h3><p class="sub">Work out how much to put aside each month.</p>
+      <div class="fields">
+        <div class="field"><label for="goal">Savings target (£)</label><input id="goal" type="number" min="0" step="0.01" placeholder="3000"></div>
+        <div class="field"><label for="saved">Already saved (£)</label><input id="saved" type="number" min="0" step="0.01" placeholder="500"></div>
+        <div class="field"><label for="months">Months to reach goal</label><input id="months" type="number" min="1" step="1" placeholder="10"></div>
+      </div><button onclick="savings()">Calculate monthly saving</button><div class="result" id="savingsResult" aria-live="polite">Your savings plan will appear here.</div>
+    </section>
+    <section class="card"><h3>Discount calculator</h3><p class="sub">Check the sale price and how much you save.</p>
+      <div class="fields">
+        <div class="field"><label for="price">Original price (£)</label><input id="price" type="number" min="0" step="0.01" placeholder="80"></div>
+        <div class="field"><label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="100" step="0.1" placeholder="25"></div>
+      </div><button onclick="discount()">Calculate sale price</button><div class="result" id="discountResult" aria-live="polite">Your discounted price will appear here.</div>
+    </section>
+    <section class="card"><h3>Car journey fuel calculator</h3><p class="sub">Estimate the fuel cost of a trip using your car's MPG.</p>
+      <div class="fields">
+        <div class="field"><label for="distance">Journey distance (miles)</label><input id="distance" type="number" min="0" step="0.1" placeholder="120"></div>
+        <div class="field"><label for="mpg">Fuel economy (UK MPG)</label><input id="mpg" type="number" min="1" step="0.1" placeholder="45"></div>
+        <div class="field"><label for="litre">Fuel price (£ per litre)</label><input id="litre" type="number" min="0" step="0.001" placeholder="1.45"></div>
+      </div><button onclick="fuel()">Estimate fuel cost</button><div class="result" id="fuelResult" aria-live="polite">Your estimated trip cost will appear here.</div>
+    </section>
+  </div>
+  <div class="adslot" aria-label="Advertisement placement">Advertisement space</div>
+  <section class="how" id="about"><h2>Money tools without the jargon</h2><div class="howgrid">
+    <div><strong>1. Enter your figures</strong><p>Use your own numbers. The calculators run in your browser and do not need an account.</p></div>
+    <div><strong>2. Get a quick estimate</strong><p>Results are designed to be easy to understand, so you can use them as a starting point for planning.</p></div>
+    <div><strong>3. Make your next move</strong><p>Use the result to review your budget, adjust a savings target or compare everyday costs.</p></div>
+  </div><p class="disclaimer">PocketWise UK provides general information and estimates, not personalised financial advice. Check important figures independently before making financial decisions. Fuel estimates vary with driving style, traffic, vehicle condition and fuel price.</p></section>
+  <section class="how" id="privacy"><h2>Privacy</h2><p>These calculators work locally in your browser. The figures you enter are not sent to PocketWise UK by this static page. If analytics or advertising services are added later, this notice must be updated to explain what data those providers collect and how consent is managed.</p><p class="disclaimer">This is a starter privacy notice, not a substitute for a complete privacy and cookie policy. Before monetising the site, add a compliant consent-management platform, a full privacy/cookie policy and contact details appropriate to the site operator.</p></section>
+</main>
+<footer class="footer"><div class="wrap foot"><div><a class="brand" href="#">Pocket<span>Wise</span> UK</a><br><small>Clearer answers for everyday money.</small></div><div><a href="#calculators">Calculators</a><a href="#about">About</a><a href="#privacy">Privacy</a><br><small>© <span id="year"></span> PocketWise UK</small></div></div></footer>
+<script>
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const gbp=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
+function budget(){let inc=val('income'),spent=['housing','bills','food','travel','other'].reduce((s,id)=>s+val(id),0),left=inc-spent;document.getElementById('budgetResult').innerHTML=`${left>=0?'You have':'You are over budget by'} ${gbp(Math.abs(left))} ${left>=0?'left this month.':'based on these figures.'}<small>Total planned spending: ${gbp(spent)}</small>`}
+function savings(){let goal=val('goal'),saved=val('saved'),m=val('months'),remaining=Math.max(0,goal-saved);document.getElementById('savingsResult').innerHTML=m?`Save ${gbp(remaining/m)} per month to reach your target.<small>${gbp(remaining)} remaining over ${m} months. ${saved>=goal?'You have already reached your target!':''}</small>`:'Enter the number of months to continue.'}
+function discount(){let p=val('price'),d=Math.min(100,val('discount')),saving=p*d/100;document.getElementById('discountResult').innerHTML=`Sale price: ${gbp(p-saving)}<small>You save ${gbp(saving)} (${d}% off).</small>`}
+function fuel(){let miles=val('distance'),mpg=Number(document.getElementById('mpg').value),litre=val('litre');if(mpg<=0){document.getElementById('fuelResult').textContent='Enter a fuel economy greater than zero.';return}let litres=miles/mpg*4.54609,cost=litres*litre;document.getElementById('fuelResult').innerHTML=`Estimated fuel cost: ${gbp(cost)}<small>Approx. ${litres.toFixed(1)} litres for ${miles.toFixed(1)} miles.</small>`}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
